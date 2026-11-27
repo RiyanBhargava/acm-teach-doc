@@ -4,12 +4,13 @@
 
 **Association for Computing Machinery · Practical workshop**
 
-How does a short request turn into a working web page? In this workshop, you’ll use Python, Groq and LangGraph to follow an idea from the first plan all the way to a page you can open in your browser. We’ll use a task tracker as the example so you can see exactly what each part of the system contributes.
+Imagine asking for a study tracker that adds tasks, marks them done and deletes them. A model can draft the page in seconds. How would you tell if the Delete button actually works? That gap between getting an answer and getting something you can use is what we’ll explore. You’ll start with a worked example, run the app and then read the code that connects its steps.
 
 ## Table of Contents
 
 - [Learning roadmap](#learning-roadmap)
 - [1. Learn the basics of Agentic AI](#1-learn-the-basics-of-agentic-ai)
+  - [Follow one request](#12-follow-one-request)
   - [Model Context Protocol (MCP)](#15-model-context-protocol-mcp)
   - [LangChain and LangGraph](#18-workflow-patterns-langchain-and-langgraph)
 - [2. Get and run the workshop app](#2-get-and-run-the-workshop-app)
@@ -18,10 +19,11 @@ How does a short request turn into a working web page? In this workshop, you’l
   - [Build and run the LangGraph workflow](#34-build-and-run-the-langgraph-workflow)
 - [4. Generate and preview a website](#4-generate-and-preview-a-website)
 - [5. Troubleshooting](#5-troubleshooting)
+- [6. Careers in Agentic AI](#6-careers-in-agentic-ai)
 
 ## Learning Roadmap
 
-These are three connected areas you can explore over time. First, get comfortable with Python, basic data handling and reading a function. For today’s project, you’ll call a model that has already been trained.
+Start with Python basics such as variables, lists and functions. The roadmap shows how model training connects to building with a model. You can do today’s workshop without training one yourself.
 
 ```mermaid
 flowchart LR
@@ -39,19 +41,30 @@ flowchart LR
 
 ### 1.1 From Chatbots to Agents
 
-If you ask a model to summarise a paragraph, one call is usually enough. If you want it to write a draft, check the draft and revise it when needed, you can define those steps in code. That is a **workflow**. An **agent** has more room to choose its next action. A library assistant, for example, might look up normal opening hours, see a holiday notice and decide to check the holiday schedule before answering.
+First, picture a regular program. If you press Add on a task tracker, the developer’s code decides exactly what to do with the text. An AI model works differently. It learns patterns from examples and uses those patterns to produce a prediction or a response. If you ask a model to summarise a paragraph, one call is usually enough. The chat interface sends your message and displays an answer.
 
-Our app follows a workflow with a review loop. Python sets the order of work. The model supplies the plan, design, code and feedback. That division makes it easier to see what happened when a build succeeds or fails.
+A **workflow** coordinates several steps. For example, write a draft, check it, and revise it if the check finds a problem. An **agent** can also choose some of its next actions based on what it finds. A library assistant might look up the normal opening hours, see a holiday notice and decide to check a second schedule before answering. In today’s app, Python controls the overall order. The model fills in the plan, design, code and review, and the review determines whether Python sends the page back for another attempt.
 
-### 1.2 Careers in Agentic AI
+### 1.2 Follow One Request
 
-![Four career paths: AI application, automation, platform and evaluation engineering](assets/09-career-prospects.svg)
+“Make me something for studying” leaves a lot to guess. Try tightening it to “Make a study tracker where I can add a task, mark it complete and delete it.” Before looking at the code, ask what you’d expect to see after clicking **Add**. If typing `Read chapter 2` adds two entries, the page can look good and still be wrong. You’ll carry these same expectations through the plan, the review and the browser preview.
 
-Imagine a team building a school help desk. An **AI application engineer** creates the interface and connects it to a model. An **automation engineer** makes sure common requests reach the right place. A **platform engineer** keeps the service running and monitors failures. An **evaluation engineer** writes examples that show whether students get useful answers. On smaller teams, one person may do several of these jobs.
+Now follow the request through the three places it travels. The **browser** shows the form and eventually runs the generated page. The **Python server** receives the request and manages the steps. The **hosted model** receives instructions and returns a result, such as a list of features or the HTML for the page. An **API** is an agreed way for one program to ask another program for something. In this project, the browser calls the Python API, and Python calls the Groq API.
 
-<img src="assets/student-programmers-hacktx.jpg" alt="Student programmers working together at HackTX 2012" width="580">
+```mermaid
+flowchart LR
+    browser["Browser: type an idea and preview the result"] <-->|"Request and progress"| python["Python: run the workflow"]
+    python <-->|"Instructions and structured answers"| model["Groq: run the hosted model"]
+```
 
-*Students working at HackTX 2012. Photo by Randymcking. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HackTX_2012_Student_programmers_working.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)*
+<details>
+<summary>Meme break · Vibe coding meets vibe debugging</summary>
+
+<img src="https://i.kym-cdn.com/photos/images/newsfeed/003/029/677/58b.png" alt="Desert Dilemma meme choosing between telling Cursor to fix it again and understanding the code" width="430">
+
+If the Add button creates two tasks, “clicking Add once creates two entries” gives you a better place to start than “pls fix.” [Meme by @catalinmpit, archived by Know Your Meme](https://knowyourmeme.com/photos/3029677-vibe-coding)
+
+</details>
 
 ### 1.3 Language Models, API Calls and Prompts
 
@@ -59,7 +72,7 @@ Traditional machine learning often predicts a label or number, such as whether a
 
 A **large language model (LLM)** reads text as chunks called **tokens** and predicts new tokens in sequence. The **context window** limits how much information the model can work with in a call. **Temperature** affects variation in the results. A lower value can make responses more predictable, though two runs can still differ.
 
-The **system message** gives the model its role and rules. The **user message** supplies the task or input. An **assistant message** holds a model response that an application can include in later calls. In our app, the planner and coder use the same model, but each receives instructions suited to its job. Give each prompt a clear task, the information needed, an expected answer format and any important limits.
+Think of the two messages as the assignment and the brief. The **system message** might say, “You’re planning a small website. Give it a name and list up to five testable features.” The **user message** supplies the study tracker request. An **assistant message** holds the model’s answer. The same model can act as the planner or the coder because Python sends a different assignment for each step.
 
 ### 1.4 Structured Output and Tool Calling
 
@@ -90,7 +103,7 @@ flowchart LR
 
 The **host** is the AI application you interact with. It manages the conversation and decides which capabilities to make available. Its **MCP client** handles messages to and from a particular **MCP server**. The server publishes capabilities and uses its own code to talk to a data source or service. The model can suggest a tool call, but the application and server are responsible for permissions and execution. [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
 
-The connection can be local or remote. A local server can exchange messages through standard input and output, often written as **stdio**. A remote server can exchange messages over HTTP. In both cases, the client uses the same MCP ideas for discovering what the server offers and making a request. The way messages travel is called the **transport**. [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
+The way messages travel is called the **transport**. A local connection can use standard input and output, called **stdio**, while a remote connection can use HTTP. Both let the client discover what the server offers and make requests. [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
 
 | What a server can expose | Library example |
 |---|---|
@@ -113,7 +126,9 @@ A loop needs a **stop condition**. It might finish when the task is done, when t
 
 ### 1.7 Context, State, Memory and RAG
 
-**Context** is what the model sees in one call. **State** is what the program keeps between steps. Our app stores the request, plan, design, HTML, review findings and attempt count, then sends each role the parts it needs. **Short-term memory** helps retain information during a task. **Long-term memory** can preserve information across sessions, such as a student’s reading preferences. Each build in the workshop starts fresh.
+**Context** is what the model sees in one call. **State** is what the program keeps between steps. **Short-term memory** helps retain information during a task. **Long-term memory** can preserve information across sessions, such as a student’s reading preferences. Each build in the workshop starts fresh.
+
+Think of state as the group’s shared project sheet. The planner adds features, the architect adds a design, and the reviewer adds problems it spots. Each role gets the parts of the sheet it needs. When the coder goes back for a fix, it gets the previous HTML and the reviewer’s notes because Python sends them again.
 
 **Retrieval-augmented generation (RAG)** finds relevant information and includes it in the model’s input before it answers. A school handbook assistant might break the handbook into small passages, use **embeddings** to represent their meaning as numbers and look for passages that match the question. In **agentic RAG**, the model can decide when to search and whether to search again. **Fine-tuning** adjusts how a model behaves using training examples. For facts that change, such as school schedules, a source the app can look up is often easier to update.
 
@@ -138,6 +153,8 @@ Think of the two libraries as working at different levels. One call to `ChatGroq
 **Guardrails** are limits the application enforces, such as validating input and restricting tool access. **Prompt injection** can happen when text from a document or tool result tries to give the model new instructions. A prompt can tell the model how to treat that text, but Python and the tools still need to enforce permissions. Our app runs generated code in a **sandbox** in the browser, with restrictions on network access and access to the surrounding page.
 
 **Tracing** records what happened at each step so you can investigate where something went wrong. The progress list in our app shows the role that is running. **Evaluation** means measuring a result against repeatable expectations. A reviewer might see a Delete button in the HTML and miss that it has no working click handler. Trying the button in the browser gives you evidence that source review alone can miss.
+
+**Before you open the code:** if Delete fails, the browser shows the symptom, the reviewer can describe the problem, and Python decides whether another coding attempt is allowed. Keep those three jobs in mind as you set up the app.
 
 ## 2. Get and Run the Workshop App
 
@@ -223,7 +240,7 @@ Wait for installation to finish before you start the server. These commands use 
 
 ## 3. Walk Through the App Code
 
-Open `main.py` and `index.html` side by side. The browser collects the request and shows the result. Python holds the API key, calls the model and runs the graph. [View `main.py` on GitHub](https://github.com/RiyanBhargava/acm-teach-codebase/blob/main/main.py)
+Leave the interactive example open so you have a real page to refer to. Start with `main.py` and read in this order: the shared state, the role prompts, then the arrows between roles. Open `index.html` when you’re ready to see how the result gets back to the browser. [View `main.py` on GitHub](https://github.com/RiyanBhargava/acm-teach-codebase/blob/main/main.py)
 
 ### 3.1 Find the Main Files
 
@@ -320,3 +337,24 @@ When you click **Build my app**, JavaScript sends your prompt to `/api/generate`
 - **You hit a rate limit.** Wait before retrying and keep the app request small.
 - **A build is already running.** Wait for it to finish. Closing the tab may leave an in-flight model call running.
 - **The preview is empty or a button fails.** Check the source and browser console. Edit the HTML or regenerate from a smaller prompt.
+
+<details>
+<summary>Meme break · When the API says you’re done for now</summary>
+
+<img src="https://preview.redd.it/programmers-new-paradigm-v0-flnpr97qybzg1.png?auto=webp&amp;s=0aab5183096995bdac6c148a94cacb9ba6cd96e6" alt="Programmer's new paradigm meme about reaching an AI service limit" width="390">
+
+A rate limit caps usage over a period of time. Even one build can make several model calls. If you hit a rate limit, wait before trying again. If the error says a single request is too large, trim the request instead. [2026 remix by u/btkpr on Reddit](https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/) · [Original comic by Randall Munroe](https://xkcd.com/303/)
+
+</details>
+
+## 6. Careers in Agentic AI
+
+“Agentic AI” describes the systems people work on. Job titles vary, and there’s overlap between building an app, evaluating it and keeping it running. The industry examples below show what employers actually ask people to do. They’re examples of the work, and some are experienced roles.
+
+| Career area | What the work looks like | A first project you can show | Industry example |
+|---|---|---|---|
+| **Applied AI and software engineering** | Turn a user problem into a working feature, connect it to a model or a data source, then debug it and make it usable. | Share a small browser app with a clear README, a few example inputs and notes about one limitation you found. | [OpenAI · Applied AI Engineer](https://openai.com/careers/applied-ai-engineer-enterprise-san-francisco/) |
+| **AI evaluation** | Design test cases, define what counts as success and compare model behaviour after a change. | Try the tracker with five different requests. Record which requested controls work and save one example that failed. | [Apple · AI Evaluations Engineer](https://jobs.apple.com/en-us/details/200684460-0157/ai-evaluations-engineer-us-decision-intelligence?team=SLDEV) |
+| **AI infrastructure and reliability** | Keep model-backed services responsive, measure how they behave under load and diagnose failures when something goes down. | Add a timing log to a small Python service and show how you would tell a slow response from a rejected API call. | [Anthropic · Performance Engineer, Inference Systems](https://job-boards.greenhouse.io/anthropic/jobs/5224564008) |
+
+Python, Git, APIs and debugging are useful across all three areas. Start with the part of the workshop you most enjoyed: building the interface, finding where the output breaks, or tracing what happens when the server fails. One small project you can explain and reproduce gives you something concrete to build on.
