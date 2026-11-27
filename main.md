@@ -64,7 +64,7 @@ The generated page has three parts. **HTML** creates the input, button and list.
 
 <img src="https://i.kym-cdn.com/photos/images/newsfeed/003/029/677/58b.png" alt="Desert Dilemma meme choosing between telling Cursor to fix it again and understanding the code" width="430">
 
-If the Add button creates two tasks, “clicking Add once creates two entries” gives you a better place to start than “pls fix.” [Meme by @catalinmpit, archived by Know Your Meme](https://knowyourmeme.com/photos/3029677-vibe-coding)
+<p>If the Add button creates two tasks, “clicking Add once creates two entries” gives you a better place to start than “pls fix.” <a href="https://knowyourmeme.com/photos/3029677-vibe-coding">Meme by @catalinmpit, archived by Know Your Meme</a></p>
 
 </details>
 
@@ -335,7 +335,7 @@ When you click **Build my app**, JavaScript sends your prompt to `/api/generate`
 
 <img src="https://preview.redd.it/programmers-new-paradigm-v0-flnpr97qybzg1.png?auto=webp&amp;s=0aab5183096995bdac6c148a94cacb9ba6cd96e6" alt="Programmer's new paradigm meme about reaching an AI service limit" width="390">
 
-A rate limit caps usage over a period of time. Even one build can make several model calls. If you hit a rate limit, wait before trying again. If the error says a single request is too large, trim the request instead. [2026 remix by u/btkpr on Reddit](https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/) · [Original comic by Randall Munroe](https://xkcd.com/303/)
+<p>A rate limit caps usage over a period of time. Even one build can make several model calls. If you hit a rate limit, wait before trying again. If the error says a single request is too large, trim the request instead. <a href="https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/">2026 remix by u/btkpr on Reddit</a> · <a href="https://xkcd.com/303/">Original comic by Randall Munroe</a></p>
 
 </details>
 

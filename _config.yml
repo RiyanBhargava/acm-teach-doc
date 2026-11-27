@@ -2,7 +2,7 @@ title: ACM Agentic AI Workshop
 markdown: kramdown
 kramdown:
   input: GFM
-  parse_block_html: true
+  parse_block_html: false
   syntax_highlighter: rouge
 exclude:
   - Gemfile
