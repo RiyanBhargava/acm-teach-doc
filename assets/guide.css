@@ -1,0 +1,52 @@
+:root {
+  font: 100%/1.65 system-ui, sans-serif;
+  color: #22273a;
+  background: #f8faff;
+  color-scheme: light;
+  --accent: #06529a;
+  --line: #d8e2ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; border-top: 6px solid #0877b9; }
+main { width: min(100% - 3rem, 54rem); margin: 0 auto; padding: 2.6rem 0 4rem; }
+main > p:first-child { margin: 0; }
+h1, h2, h3 { line-height: 1.2; color: #172440; }
+h1 { margin: .85rem 0 .55rem; text-align: center; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; }
+h1 + p { text-align: center; color: #45546c; margin-bottom: 2.1rem; }
+h2 { margin: 2.65rem 0 .85rem; padding-top: .5rem; border-top: 1px solid var(--line); font-size: 1.75rem; }
+h3 { margin: 1.8rem 0 .5rem; font-size: 1.22rem; }
+p, ul, ol, pre, table, details, figure { margin: 0 0 1rem; }
+a { color: var(--accent); text-underline-offset: .17em; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+li { margin: .25rem 0; }
+li > ul { margin-bottom: .35rem; }
+li > pre, li > div.highlighter-rouge { margin-top: .65rem; }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: ui-monospace, Consolas, monospace; }
+code { font-size: .9em; background: #ecf2fb; border-radius: 3px; padding: .1em .25em; }
+pre { padding: .85rem 1rem; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #edf3fc; }
+pre code { padding: 0; background: transparent; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: .62rem .75rem; }
+th { color: #17365d; background: #e9f1fc; }
+blockquote { margin: 1rem 0; border-left: 3px solid #0877b9; background: #edf5ff; padding: .65rem 1rem; }
+blockquote p:last-child { margin-bottom: 0; }
+details { padding: .7rem .95rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+details[open] summary { margin-bottom: .65rem; }
+details > :last-child { margin-bottom: 0; }
+.diagram { overflow: auto; padding: .75rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); }
+.skip:focus { position: absolute; top: 1rem; left: 1rem; background: #fff; padding: .5rem; }
+@media (max-width: 640px) {
+  main { width: calc(100% - 2rem); padding-top: 1.6rem; }
+  h2 { font-size: 1.45rem; }
+  table { display: block; overflow-x: auto; }
+  th, td { min-width: 8rem; }
+}
+@media print {
+  body { border: 0; background: #fff; }
+  main { width: 100%; padding: 0; }
+  .diagram { break-inside: avoid; }
+}

@@ -1,0 +1,21 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACM Agentic AI Workshop</title>
+  <meta name="description" content="An ACM workshop guide to agentic AI, from the basics to running and understanding a LangGraph app builder.">
+  <link rel="icon" href="{{ '/assets/ACM.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to the guide</a>
+  <main id="guide">
+    {% capture workshop_guide %}{% include_relative main.md %}{% endcapture %}
+    {{ workshop_guide | markdownify }}
+  </main>
+  <script type="module" src="{{ '/assets/diagrams.js' | relative_url }}"></script>
+</body>
+</html>

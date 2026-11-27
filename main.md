@@ -57,6 +57,8 @@ flowchart LR
     python <-->|"Instructions and structured answers"| model["Groq: run the hosted model"]
 ```
 
+The generated page has three parts. **HTML** creates the input, button and list. **CSS** controls how they look. **JavaScript** makes the Add button put a new item in the list. That’s why a page can look finished while a button still does nothing.
+
 <details>
 <summary>Meme break · Vibe coding meets vibe debugging</summary>
 
@@ -238,6 +240,8 @@ Wait for installation to finish before you start the server. These commands use 
 3. Select **Try an interactive example**. Add, complete and delete a task to confirm the preview works. This example uses a fixed page and makes no model calls.
 4. To stop the server, press **Ctrl+C** in its terminal. Restart it after changing `.env`. If the port is busy, replace `--port 8000` with `--port 8001` and use the matching address. [Open port 8001](http://127.0.0.1:8001)
 
+`127.0.0.1` means “this computer.” Everyone opens the same address in their own browser, and each copy connects to the server running in that person’s terminal. The fixed example checks that the local server and preview work. A successful build in Section 4 also checks that your Python app can reach Groq.
+
 ## 3. Walk Through the App Code
 
 Leave the interactive example open so you have a real page to refer to. Start with `main.py` and read in this order: the shared state, the role prompts, then the arrows between roles. Open `index.html` when you’re ready to see how the result gets back to the browser. [View `main.py` on GitHub](https://github.com/RiyanBhargava/acm-teach-codebase/blob/main/main.py)
@@ -326,6 +330,15 @@ When you click **Build my app**, JavaScript sends your prompt to `/api/generate`
 5. Select **Mobile view** to see the page at a narrower width.
 6. Select **Download HTML** to save `my-app.html`. Open that file in a browser to use the generated page independently of the Python server.
 
+<details>
+<summary>Meme break · When the API says you’re done for now</summary>
+
+<img src="https://preview.redd.it/programmers-new-paradigm-v0-flnpr97qybzg1.png?auto=webp&amp;s=0aab5183096995bdac6c148a94cacb9ba6cd96e6" alt="Programmer's new paradigm meme about reaching an AI service limit" width="390">
+
+A rate limit caps usage over a period of time. Even one build can make several model calls. If you hit a rate limit, wait before trying again. If the error says a single request is too large, trim the request instead. [2026 remix by u/btkpr on Reddit](https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/) · [Original comic by Randall Munroe](https://xkcd.com/303/)
+
+</details>
+
 ## 5. Troubleshooting
 
 - **Python is missing.** Check the installation and reopen your terminal. On Windows, try `py -3.12`. On macOS or Linux, try `python3`.
@@ -337,15 +350,6 @@ When you click **Build my app**, JavaScript sends your prompt to `/api/generate`
 - **You hit a rate limit.** Wait before retrying and keep the app request small.
 - **A build is already running.** Wait for it to finish. Closing the tab may leave an in-flight model call running.
 - **The preview is empty or a button fails.** Check the source and browser console. Edit the HTML or regenerate from a smaller prompt.
-
-<details>
-<summary>Meme break · When the API says you’re done for now</summary>
-
-<img src="https://preview.redd.it/programmers-new-paradigm-v0-flnpr97qybzg1.png?auto=webp&amp;s=0aab5183096995bdac6c148a94cacb9ba6cd96e6" alt="Programmer's new paradigm meme about reaching an AI service limit" width="390">
-
-A rate limit caps usage over a period of time. Even one build can make several model calls. If you hit a rate limit, wait before trying again. If the error says a single request is too large, trim the request instead. [2026 remix by u/btkpr on Reddit](https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/) · [Original comic by Randall Munroe](https://xkcd.com/303/)
-
-</details>
 
 ## 6. Careers in Agentic AI
 
