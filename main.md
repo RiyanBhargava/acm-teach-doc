@@ -87,6 +87,11 @@ Suppose the planner replies, “Call it Study Tasks and let students add things.
 
 **Tool calling** lets a model request an operation with specific inputs. When asked about library hours, it could suggest `get_opening_hours` with a library name. The application decides whether to run the tool and can return the result to the model. Tools can search a document, do a calculation or query an authorised service. A clear tool name, well-defined inputs and useful errors make it easier for the model to use a tool correctly.
 
+<figure class="meme-break" id="meme-api-call">
+<a class="meme-art" href="https://www.reddit.com/r/ProgrammerHumor/comments/1uhcy6g/apipickupthecall/"><img src="https://i.redd.it/jdu8qnkowv9h1.png" alt="A Claude chat screenshot asks how to call an API without a phone number" width="1462" height="958" loading="lazy"></a>
+<figcaption><span class="meme-label">MEME BREAK</span><strong>Does the API pick up?</strong><p>An API call is a request your code sends. Our Python server sends Groq the model name and messages, then reads the response.</p><a class="meme-credit" href="https://www.reddit.com/r/ProgrammerHumor/comments/1uhcy6g/apipickupthecall/">@vineerpasam via r/ProgrammerHumor</a></figcaption>
+</figure>
+
 ### 1.5 Model Context Protocol (MCP)
 
 Imagine your school has a library catalogue and several AI apps could help students search it. Each app could build its own connection. With **Model Context Protocol (MCP)**, the catalogue team can build one server that compatible apps can connect to. MCP describes how those apps discover and request what the server offers. The server can still use the school’s existing API behind the scenes. [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture)
@@ -202,6 +207,11 @@ Use the commands for your operating system. The first command creates a project-
 
 Wait for installation to finish before you start the server. These commands use the virtual environment’s Python directly, so there is no separate activation step.
 
+<figure class="meme-break" id="meme-python-env">
+<a class="meme-art" href="https://www.reddit.com/r/programminghumor/comments/1rzpmf5/i_hate_python/"><img src="https://preview.redd.it/i-hate-python-v0-x9l8rn0y0eqg1.png?auto=webp&amp;s=f56facd5041a9e954c847ea0106ca17dcf80f3ef" alt="A post vents about having to remember python, python3, pip, pip3 and venv" width="442" height="394" loading="lazy"></a>
+<figcaption><span class="meme-label">MEME BREAK</span><strong>Five names before the app even starts.</strong><p>Pick the commands for your operating system. Using the Python inside <code>.venv</code> for both installation and startup means your app can find the packages you just installed.</p><a class="meme-credit" href="https://www.reddit.com/r/programminghumor/comments/1rzpmf5/i_hate_python/">@0xAsync via r/programminghumor</a></figcaption>
+</figure>
+
 ### 2.4 Add Your Groq Key
 
 1. Copy `.env.example` to `.env` in the same project folder. If `.env` already exists, edit it directly and skip the copy command.
@@ -283,6 +293,11 @@ Use this request as you read the four prompts, then paste it into the app in Sec
 All four roles use the same model. The prompts change its job and the code decides what information it gets. The planner sees the user’s request. The architect also sees the plan. The coder and reviewer both see the design and the relevant HTML. On a revision, the coder gets the previous HTML and the review findings so it can fix a specific problem.
 
 `BOUNDARIES` tells every role to keep the output self-contained. Use plain HTML, inline CSS and JavaScript, and keep data in memory. This fits the preview. The sandbox itself is enforced by the front end, separately from the model’s instructions.
+
+<figure class="meme-break" id="meme-agent-workflow">
+<a class="meme-art" href="https://www.reddit.com/r/ProgrammerHumor/comments/1vawaj5/promptnowpraylater/"><img src="https://i.redd.it/eiutm3ghudgh1.jpeg" alt="A sunny day one of vibe coding turns into day thirty chaos with bugs, spaghetti code and exposed API keys" width="1320" height="1644" loading="lazy"></a>
+<figcaption><span class="meme-label">MEME BREAK</span><strong>Day one was going so well.</strong><p>The planner gives the coder concrete features, and the reviewer can send a broken button back for a fix. When something goes wrong, you can see which step to look at.</p><a class="meme-credit" href="https://www.reddit.com/r/ProgrammerHumor/comments/1vawaj5/promptnowpraylater/">u/Gloomy-Basket-1038 · Reddit</a></figcaption>
+</figure>
 
 ### 3.4 Build and Run the LangGraph Workflow
 
