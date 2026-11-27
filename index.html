@@ -7,15 +7,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACM Agentic AI Workshop</title>
   <meta name="description" content="An ACM workshop guide to agentic AI, from the basics to running and understanding a LangGraph app builder.">
+  <meta name="theme-color" content="#0d1224">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="{{ '/assets/ACM.png' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/guide.css' | relative_url }}?v=2">
 </head>
 <body>
+  {% capture workshop_guide %}{% include_relative main.md %}{% endcapture %}
+  {% assign guide_parts = workshop_guide | split: '## Table of Contents' %}
+  {% assign reading_parts = guide_parts[1] | split: '## Learning Roadmap' %}
   <a class="skip" href="#guide">Skip to the guide</a>
-  <main id="guide">
-    {% capture workshop_guide %}{% include_relative main.md %}{% endcapture %}
-    {{ workshop_guide | markdownify }}
+  <header class="site-header">
+    <div class="frame site-header-inner">
+      <a class="brand" href="#top"><img src="{{ '/assets/ACM.png' | relative_url }}" alt="" width="32" height="32"> ACM Workshop</a>
+      <nav aria-label="Workshop shortcuts"><a href="#table-of-contents">Contents</a><a href="#meme-debugging">Meme breaks</a><a class="nav-cta" href="#2-get-and-run-the-workshop-app">Get the code</a></nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
+  </header>
+  <main id="top">
+    <section class="hero frame" aria-labelledby="acm-agentic-ai-workshop">
+      <div class="hero-copy">
+        {{ guide_parts[0] | markdownify }}
+        <a class="start" href="#learning-roadmap">Start reading</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="{{ '/assets/workshop-cover.webp' | relative_url }}" alt="" width="1120" height="747" fetchpriority="high"></div>
+    </section>
+    <div class="reading frame" id="guide">
+      <aside class="contents" aria-labelledby="table-of-contents">
+        {{ reading_parts[0] | prepend: '## Table of Contents' | markdownify }}
+      </aside>
+      <article class="article" aria-label="Workshop guide">
+        {{ reading_parts[1] | prepend: '## Learning Roadmap' | markdownify }}
+      </article>
+    </div>
   </main>
+  <footer class="footer frame"><a href="#top">Back to top</a><a href="https://github.com/RiyanBhargava/acm-teach-doc/blob/main/main.md">View Markdown on GitHub</a></footer>
+  <script src="{{ '/assets/reading.js' | relative_url }}" defer></script>
   <script type="module" src="{{ '/assets/diagrams.js' | relative_url }}"></script>
 </body>
 </html>

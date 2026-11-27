@@ -59,14 +59,10 @@ flowchart LR
 
 The generated page has three parts. **HTML** creates the input, button and list. **CSS** controls how they look. **JavaScript** makes the Add button put a new item in the list. That’s why a page can look finished while a button still does nothing.
 
-<details>
-<summary>Meme break · Vibe coding meets vibe debugging</summary>
-
-<img src="https://i.kym-cdn.com/photos/images/newsfeed/003/029/677/58b.png" alt="Desert Dilemma meme choosing between telling Cursor to fix it again and understanding the code" width="430">
-
-<p>If the Add button creates two tasks, “clicking Add once creates two entries” gives you a better place to start than “pls fix.” <a href="https://knowyourmeme.com/photos/3029677-vibe-coding">Meme by @catalinmpit, archived by Know Your Meme</a></p>
-
-</details>
+<figure class="meme-break" id="meme-debugging">
+<a class="meme-art" href="https://knowyourmeme.com/photos/3029677-vibe-coding"><img src="https://i.kym-cdn.com/photos/images/newsfeed/003/029/677/58b.png" alt="Desert Dilemma meme choosing between telling Cursor to fix it again and understanding the code" width="716" height="658" loading="lazy"></a>
+<figcaption><span class="meme-label">MEME BREAK</span><strong>One more “pls fix”?</strong><p>If the Add button creates two tasks, “clicking Add once creates two entries” gives you a better place to start.</p><a class="meme-credit" href="https://knowyourmeme.com/photos/3029677-vibe-coding">@catalinmpit · Know Your Meme</a></figcaption>
+</figure>
 
 ### 1.3 Language Models, API Calls and Prompts
 
@@ -156,6 +152,11 @@ Think of the two libraries as working at different levels. One call to `ChatGroq
 
 **Tracing** records what happened at each step so you can investigate where something went wrong. The progress list in our app shows the role that is running. **Evaluation** means measuring a result against repeatable expectations. A reviewer might see a Delete button in the HTML and miss that it has no working click handler. Trying the button in the browser gives you evidence that source review alone can miss.
 
+<figure class="meme-break" id="meme-review">
+<a class="meme-art" href="https://www.reddit.com/r/ProgrammerHumor/comments/1xgs666/nothingtodo/"><img src="https://preview.redd.it/nothingtodo-v0-mt1kxmcze0yh1.jpeg?auto=webp&amp;s=022cc44f1f67e247dcae2058e0eb589bd44d08fb" alt="A cat sits on a laptop watching the screen under a joke about programming with AI" width="500" height="667" loading="lazy"></a>
+<figcaption><span class="meme-label">MEME BREAK</span><strong>Watching it run is the easy part.</strong><p>When the reviewer says it’s done, try Delete yourself. A working button is better evidence than a confident review.</p><a class="meme-credit" href="https://www.reddit.com/r/ProgrammerHumor/comments/1xgs666/nothingtodo/">u/PresentJournalist805 · Reddit, October 2026</a></figcaption>
+</figure>
+
 **Before you open the code:** if Delete fails, the browser shows the symptom, the reviewer can describe the problem, and Python decides whether another coding attempt is allowed. Keep those three jobs in mind as you set up the app.
 
 ## 2. Get and Run the Workshop App
@@ -171,7 +172,7 @@ Think of the two libraries as working at different levels. One call to `ChatGroq
 
 - **Option A. Clone the project.** Open a terminal in the folder where you keep your projects. Run the commands below, then open the new `acm-teach-codebase` folder in your editor. [GitHub repository](https://github.com/RiyanBhargava/acm-teach-codebase)
 
-  ```text
+  ```bash
   git clone https://github.com/RiyanBhargava/acm-teach-codebase.git
   cd acm-teach-codebase
   ```
@@ -330,14 +331,10 @@ When you click **Build my app**, JavaScript sends your prompt to `/api/generate`
 5. Select **Mobile view** to see the page at a narrower width.
 6. Select **Download HTML** to save `my-app.html`. Open that file in a browser to use the generated page independently of the Python server.
 
-<details>
-<summary>Meme break · When the API says you’re done for now</summary>
-
-<img src="https://preview.redd.it/programmers-new-paradigm-v0-flnpr97qybzg1.png?auto=webp&amp;s=0aab5183096995bdac6c148a94cacb9ba6cd96e6" alt="Programmer's new paradigm meme about reaching an AI service limit" width="390">
-
-<p>A rate limit caps usage over a period of time. Even one build can make several model calls. If you hit a rate limit, wait before trying again. If the error says a single request is too large, trim the request instead. <a href="https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/">2026 remix by u/btkpr on Reddit</a> · <a href="https://xkcd.com/303/">Original comic by Randall Munroe</a></p>
-
-</details>
+<figure class="meme-break" id="meme-rate-limit">
+<a class="meme-art" href="https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/"><img src="https://preview.redd.it/programmers-new-paradigm-v0-flnpr97qybzg1.png?auto=webp&amp;s=0aab5183096995bdac6c148a94cacb9ba6cd96e6" alt="Programmer's new paradigm meme about hitting an AI service limit" width="413" height="360" loading="lazy"></a>
+<figcaption><span class="meme-label">MEME BREAK</span><strong>When the API says you’re done for now.</strong><p>A rate limit caps usage over time. Wait before trying again. If a single request is too large, trim it instead.</p><a class="meme-credit" href="https://www.reddit.com/r/memes/comments/1t4hf6a/programmers_new_paradigm/">u/btkpr · Reddit, 2026</a> · <a class="meme-credit" href="https://xkcd.com/303/">Original comic by Randall Munroe</a></figcaption>
+</figure>
 
 ## 5. Troubleshooting
 
